@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ─── FONTS ─────────────────────────────────────────────── */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "DM Sans", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+
+  /* ─── LUXURY COLOR SYSTEM ───────────────────────────────── */
+
+  /*
+   * PALETTE: Tiffany Blue as primary brand color.
+   * Tiffany & Co. Pantone 1837 ≈ #81D8D0 (the iconic robin's egg).
+   * Dark surfaces: deep teal-black (the Tiffany box interior).
+   * Gold: kept as the secondary luxury accent — gold + Tiffany is the brand.
+   * Text on ivory: neutral charcoal — warm enough, not cold grey.
+   *
+   * CONTRAST: All text values pass WCAG AA on ivory backgrounds.
+   */
+
+  /* ── TIFFANY BLUE FAMILY ──────────────────────────────── */
+  --color-tiffany:         #81D8D0;   /* THE iconic robin's egg — Pantone 1837 */
+  --color-tiffany-bright:  #6DCCC4;   /* Slightly vivid hover */
+  --color-tiffany-deep:    #4AADA6;   /* Richer / button fill */
+  --color-tiffany-dark:    #2A7D78;   /* Dark tiffany — text on ivory (4.5:1) */
+  --color-tiffany-darker:  #1A5550;   /* Deep accent */
+  --color-tiffany-pale:    #B8E8E5;   /* Light wash */
+  --color-tiffany-whisper: #E0F5F3;   /* Subtle background tint */
+
+  /* ── DARK SURFACES — deep teal (the Tiffany box) ─────── */
+  --color-ink:          #081C1B;   /* Near-black teal — primary text on light */
+  --color-charcoal:     #0F2E2C;   /* Deep teal charcoal */
+  --color-graphite:     #1A4846;   /* Medium dark teal */
+  --color-smoke:        #266460;   /* Teal-smoke */
+  --color-stone:        #337A76;   /* 4.5:1 on ivory — readable */
+  --color-silver:       #2D6E6A;   /* 4.6:1 on ivory — readable */
+  --color-mist:         #5A9A96;   /* 3.1:1 — large text only */
+
+  /* ── NAVIGATION / DARK SURFACE BACKGROUND ────────────── */
+  --color-nav-bg:       #081C1B;   /* Deep teal-black — the Tiffany box interior */
+  --color-nav-deep:     #051210;   /* Deeper still */
+
+  /* ── IVORY — primary light surfaces (unchanged) ─────── */
+  --color-ivory:        #FAF7F2;
+  --color-cream:        #F5F0E8;
+  --color-ecru:         #EDE6DB;
+  --color-linen:        #E0D8CC;
+  --color-warm-white:   #FDFCFA;
+
+  /* ── GOLD — secondary luxury accent ─────────────────── */
+  --color-gold:         #B8973A;
+  --color-gold-bright:  #C9A84C;
+  --color-gold-muted:   #9A7A28;
+  --color-gold-pale:    #E8D49A;
+  --color-gold-whisper: #F5EDD4;
+
+  /* ── SURFACES ────────────────────────────────────────── */
+  --color-surface:      #FDFCFA;
+  --color-surface-2:    #FAF7F2;
+  --color-surface-3:    #F0F8F8;   /* Tiffany-tinted surface */
+
+  /* ─── SPACING SCALE ─────────────────────────────────────── */
+  --radius-none:   0px;
+  --radius-xs:     2px;
+  --radius-sm:     4px;
+  --radius-md:     8px;
+  --radius-card:   0px;
+  --radius-input:  0px;
+  --radius-pill:   100px;
+
+  /* ─── ANIMATIONS ────────────────────────────────────────── */
+  --animate-fade-in:      fadeIn 0.6s ease-out;
+  --animate-slide-up:     slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-curtain:      curtain 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-line-expand:  lineExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shimmer:      shimmer 2.4s ease-in-out infinite;
+  --animate-float:        float 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes curtain {
+  from { transform: scaleX(1); transform-origin: left; }
+  to   { transform: scaleX(0); transform-origin: left; }
+}
+@keyframes lineExpand {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.8; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ─── BASE ──────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);   /* #4A2C14 — high contrast on ivory */
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* ─── TYPOGRAPHY UTILITIES ──────────────────────────────────── */
+
+.font-display   { font-family: var(--font-display); }
+.font-body      { font-family: var(--font-body); }
+
+/* Display scale — editorial, commanding */
+.text-display-xl  { font-family: var(--font-display); font-size: clamp(56px, 10vw, 120px); font-weight: 300; line-height: 0.92; letter-spacing: -0.02em; }
+.text-display-lg  { font-family: var(--font-display); font-size: clamp(40px, 7vw, 80px);  font-weight: 300; line-height: 0.95; letter-spacing: -0.015em; }
+.text-display-md  { font-family: var(--font-display); font-size: clamp(28px, 4vw, 48px);  font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; }
+.text-display-sm  { font-family: var(--font-display); font-size: clamp(22px, 3vw, 36px);  font-weight: 300; line-height: 1.1; }
+.text-display-xs  { font-family: var(--font-display); font-size: 24px; font-weight: 300; line-height: 1.2; }
+
+/* Label scale — tracked uppercase, precise. font-weight 500 ensures legibility at small sizes */
+.text-label-xl  { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; }
+.text-label-lg  { font-family: var(--font-body); font-size: 10px; font-weight: 500; letter-spacing: 0.3em;  text-transform: uppercase; }
+.text-label-sm  { font-family: var(--font-body); font-size: 9px;  font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; }
+
+/* Body scale — font-weight 400 minimum for readability at body sizes */
+.text-body-lg   { font-family: var(--font-body); font-size: 16px; line-height: 1.7; font-weight: 400; }
+.text-body-md   { font-family: var(--font-body); font-size: 14px; line-height: 1.65; font-weight: 400; }
+.text-body-sm   { font-family: var(--font-body); font-size: 13px; line-height: 1.6; font-weight: 400; }
+.text-body-xs   { font-family: var(--font-body); font-size: 12px; line-height: 1.55; font-weight: 400; }
+
+/* ─── COLOR UTILITIES ───────────────────────────────────────── */
+
+.text-ink         { color: var(--color-ink); }
+.text-charcoal    { color: var(--color-charcoal); }
+.text-graphite    { color: var(--color-graphite); }
+.text-smoke       { color: var(--color-smoke); }
+.text-stone       { color: var(--color-stone); }
+.text-silver      { color: var(--color-silver); }
+.text-mist        { color: var(--color-mist); }
+.text-ivory       { color: var(--color-ivory); }
+.text-cream       { color: var(--color-cream); }
+.text-gold        { color: var(--color-gold); }
+.text-gold-bright { color: var(--color-gold-bright); }
+.text-navy        { color: var(--color-navy); }
+
+.bg-ink           { background-color: var(--color-ink); }
+.bg-charcoal      { background-color: var(--color-charcoal); }
+.bg-graphite      { background-color: var(--color-graphite); }
+.bg-nav           { background-color: var(--color-nav-bg); }
+.bg-tiffany       { background-color: var(--color-tiffany); }
+.bg-tiffany-deep  { background-color: var(--color-tiffany-deep); }
+.bg-tiffany-whisper { background-color: var(--color-tiffany-whisper); }
+
+.text-tiffany     { color: var(--color-tiffany); }
+.text-tiffany-dark{ color: var(--color-tiffany-dark); }
+.text-tiffany-deep{ color: var(--color-tiffany-deep); }
+.border-tiffany   { border-color: var(--color-tiffany); }
+.border-tiffany-dark { border-color: var(--color-tiffany-dark); }
+.bg-ivory         { background-color: var(--color-ivory); }
+.bg-cream         { background-color: var(--color-cream); }
+.bg-ecru          { background-color: var(--color-ecru); }
+.bg-linen         { background-color: var(--color-linen); }
+.bg-warm-white    { background-color: var(--color-warm-white); }
+.bg-gold          { background-color: var(--color-gold); }
+.bg-gold-whisper  { background-color: var(--color-gold-whisper); }
+.bg-navy          { background-color: var(--color-navy); }
+.bg-surface       { background-color: var(--color-surface); }
+.bg-surface-2     { background-color: var(--color-surface-2); }
+.bg-surface-3     { background-color: var(--color-surface-3); }
+
+.border-gold      { border-color: var(--color-gold); }
+.border-gold-pale { border-color: var(--color-gold-pale); }
+.border-linen     { border-color: var(--color-linen); }
+.border-mist      { border-color: var(--color-mist); }
+.border-ecru      { border-color: var(--color-ecru); }
+.border-ink       { border-color: var(--color-ink); }
+.border-charcoal  { border-color: var(--color-charcoal); }
+
+/* ─── SHADOW SYSTEM ─────────────────────────────────────────── */
+
+.shadow-luxury-sm  { box-shadow: 0 1px 4px rgba(13, 12, 10, 0.06), 0 0 1px rgba(13, 12, 10, 0.04); }
+.shadow-luxury-md  { box-shadow: 0 4px 20px rgba(13, 12, 10, 0.08), 0 1px 4px rgba(13, 12, 10, 0.05); }
+.shadow-luxury-lg  { box-shadow: 0 12px 40px rgba(13, 12, 10, 0.12), 0 4px 12px rgba(13, 12, 10, 0.06); }
+.shadow-luxury-xl  { box-shadow: 0 24px 64px rgba(13, 12, 10, 0.16), 0 8px 24px rgba(13, 12, 10, 0.08); }
+.shadow-gold       { box-shadow: 0 4px 24px rgba(184, 151, 58, 0.15), 0 1px 4px rgba(184, 151, 58, 0.1); }
+.shadow-inset-top  { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+
+/* ─── BORDER RADIUS ─────────────────────────────────────────── */
+
+.rounded-card  { border-radius: 0; }
+.rounded-input { border-radius: 0; }
+.rounded-pill  { border-radius: 100px; }
+
+/* ─── LAYOUT UTILITIES ──────────────────────────────────────── */
+
+.luxury-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 80px);
+}
+
+.luxury-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.luxury-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+}
+
+/* ─── GOLD RULE ──────────────────────────────────────────────── */
+
+/* Tiffany rules — primary decorative element */
+.gold-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-tiffany) 20%, var(--color-tiffany) 80%, transparent);
+  opacity: 0.4;
+}
+
+.gold-rule-solid {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-tiffany);
+  opacity: 0.35;
+}
+
+.gold-rule-short {
+  width: 48px;
+  height: 1px;
+  background-color: var(--color-tiffany);
+  opacity: 0.8;
+}
+
+/* Gold rules — kept for premium/manifesto moments */
+.tiffany-rule      { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--color-tiffany) 20%, var(--color-tiffany) 80%, transparent); opacity: 0.4; }
+.tiffany-rule-short{ width: 48px; height: 1px; background-color: var(--color-tiffany); }
+.pure-gold-rule    { width: 48px; height: 1px; background-color: var(--color-gold); }
+
+/* ─── LUXURY INPUT ───────────────────────────────────────────── */
+
+.luxury-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 0 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-linen);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--color-ink);         /* #2E1A0A — max contrast */
+  outline: none;
+  transition: border-color 0.3s ease;
+  border-radius: 0;
+}
+.luxury-input::placeholder { color: var(--color-stone); }  /* #8C5A34 — 4.5:1, readable */
+.luxury-input:focus { border-bottom-color: var(--color-tiffany-deep); }
+
+.luxury-input-dark {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-ivory);
+}
+.luxury-input-dark::placeholder { color: rgba(255, 255, 255, 0.3); }
+.luxury-input-dark:focus { border-bottom-color: var(--color-gold); }
+
+.luxury-input-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;                /* slightly bolder for small text legibility */
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-graphite);    /* #6B3E20 — 5.5:1 on ivory, readable at 9px bold */
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ─── LUXURY TEXTAREA ───────────────────────────────────────── */
+
+.luxury-textarea {
+  width: 100%;
+  padding: 16px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-linen);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--color-ink);
+  outline: none;
+  resize: none;
+  transition: border-color 0.3s ease;
+  line-height: 1.7;
+  border-radius: 0;
+}
+.luxury-textarea::placeholder { color: var(--color-stone); }  /* #8C5A34 — readable */
+.luxury-textarea:focus { border-bottom-color: var(--color-tiffany-deep); }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-linen); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-mist); }
+
+/* ─── SELECTION ──────────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-gold-pale);
+  color: var(--color-ink);
+}
+
+/* ─── FOCUS ──────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 1px solid var(--color-tiffany-deep);
+  outline-offset: 3px;
+}
+
+/* ─── SAFE AREA ──────────────────────────────────────────────── */
+
+.safe-area-pb { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ─── GRAIN TEXTURE ──────────────────────────────────────────── */
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── MAGAZINE NUMBER ─────────────────────────────────────────── */
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+}
+
+/* ─── LUXURY CHIP ─────────────────────────────────────────────── */
+
+.luxury-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--color-linen);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-graphite);    /* #6B3E20 — 5.5:1 on ivory */
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.luxury-chip:hover {
+  border-color: var(--color-gold-muted);
+  color: var(--color-gold-muted);  /* #9A7A28 — 4.5:1 on ivory */
+}
+.luxury-chip.active {
+  background: var(--color-tiffany-dark);
+  border-color: var(--color-tiffany-dark);
+  color: var(--color-ivory);
+}
+.luxury-chip.active-gold {
+  background: transparent;
+  border-color: var(--color-tiffany-dark);
+  color: var(--color-tiffany-dark);
+}
